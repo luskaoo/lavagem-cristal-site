@@ -57,7 +57,7 @@ header::before{content:"";position:absolute;inset:0;background:rgba(19,19,20,.85
 .burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
 .burger.o i:nth-child(1){top:21px;transform:rotate(45deg)}.burger.o i:nth-child(2){opacity:0}.burger.o i:nth-child(3){top:21px;transform:rotate(-45deg)}
 /* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ez),transform .9s var(--ez);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.5s var(--ez),transform 1.5s var(--ez);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 /* about */
 .about{background:linear-gradient(180deg,transparent,rgba(47,136,214,.05) 50%,transparent)}
@@ -166,7 +166,7 @@ em{font-family:"Instrument Serif","Times New Roman",serif;font-style:italic;font
 section+section::before,.mq+section::before{content:"";position:absolute;top:0;left:50%;width:min(1180px,92%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(47,136,214,.45),transparent)}
 .stars{display:inline-flex;gap:2px;color:var(--blue)}.stars svg{width:16px;height:16px}
 .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .16em;margin-bottom:-.16em}
-.sp .w>span{display:inline-block;transform:translateY(115%);transition:transform .9s var(--ez);transition-delay:calc(var(--i)*70ms)}
+.sp .w>span{display:inline-block;transform:translateY(115%);transition:transform 1.4s var(--ez);transition-delay:calc(var(--i)*90ms)}
 .sp.in .w>span{transform:none}
 .hi{animation:soft 1s var(--ez) both;animation-delay:var(--d,.5s)}
 @keyframes soft{from{opacity:0;transform:translateY(16px)}}
@@ -346,6 +346,8 @@ section+section::before,.mq+section::before{content:"";position:absolute;top:0;l
 .hero h1{font-size:clamp(2.6rem,6.8vw,6rem);font-weight:800;letter-spacing:-.03em;max-width:13em}
 @media(min-width:901px){.hp{inset:-8% -4% -4%}}
 @media(max-width:520px){.hero h1{font-size:2.65rem}}
+.card.rv.in{animation:cardIn 1.3s var(--ez) var(--d,0s) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(46px) scale(.96);filter:blur(4px)}}
 </style>
 </head>
 <body>
@@ -391,7 +393,7 @@ section+section::before,.mq+section::before{content:"";position:absolute;top:0;l
   <div class="big"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg><b>4,6</b></div><div><span class="stars" data-stars="5"></span><div style="color:var(--mut)">75 avaliações no Google</div></div></div></div>
   <div class="arrows"><button id="rp" aria-label="Anterior">←</button><button id="rn" aria-label="Próxima">→</button></div></div>
  <div class="track" id="tk" tabindex="0" aria-label="Avaliações de clientes"></div>
- <a class="btn btn-o" href="https://maps.app.goo.gl/CZQLyHkGfs1YtumdA" target="_blank" rel="noopener" id="gr" style="align-self:flex-start;width:fit-content">Ver avaliações no Google</a>
+ <a class="btn btn-o" href="https://www.google.com/maps/place/Lavagem+Est%C3%A9tica+Cristal/@-30.0242146,-51.1516045,15z/data=!4m17!1m8!3m7!1s0x9519774ad531840b:0x3907987eb22609da!2sLavagem+Est%C3%A9tica+Cristal!8m2!3d-30.024344!4d-51.1514402!10e5!16s%2Fg%2F11gxxqyt81!3m7!1s0x9519774ad531840b:0x3907987eb22609da!8m2!3d-30.024344!4d-51.1514402!9m1!1b1!16s%2Fg%2F11gxxqyt81?entry=ttu&amp;g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" id="gr" style="align-self:flex-start;width:fit-content">Ver avaliações no Google</a>
 </div></section>
 
 <section id="contato"><div class="wrap">
@@ -455,7 +457,7 @@ bg.onclick=()=>tg(!nav.classList.contains("o"));
 nav.addEventListener("click",e=>{if(e.target.closest("a"))tg(false)});
 /* scroll */
 const hd=$("#hd");addEventListener("scroll",()=>hd.classList.toggle("s",scrollY>40),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(e.isIntersecting&&(e.intersectionRatio>=.6||e.intersectionRect.height>=e.rootBounds.height*.8)){if(e.target.classList.contains("card"))e.target.style.setProperty("--d",(n++*.2)+"s");e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1],rootMargin:"0px 0px -12% 0px"});
 $$(".rv").forEach(e=>io.observe(e));
 const secs=$$("main section[id]"),lk=$$(".links a:not(.btn)");
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lk.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
