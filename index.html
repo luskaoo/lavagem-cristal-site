@@ -348,6 +348,27 @@ section+section::before,.mq+section::before{content:"";position:absolute;top:0;l
 @media(max-width:520px){.hero h1{font-size:2.65rem}}
 .card.rv.in{animation:cardIn 1.3s var(--ez) var(--d,0s) backwards}
 @keyframes cardIn{from{opacity:0;transform:translateY(46px) scale(.96);filter:blur(4px)}}
+
+/* hero em degradê + cartão */
+body::before{background:transparent}
+#hd::before{display:none}
+#hd .logo,#hd #nav{box-shadow:0 0 0 1px rgba(19,19,20,.08),0 10px 26px -12px rgba(19,19,20,.5),0 14px 22px -16px rgba(47,136,214,.55)}
+.hero{display:flex;flex-direction:column;align-items:stretch;min-height:auto;padding-top:clamp(92px,12vh,112px);background:linear-gradient(180deg,#fff 0%,#eaf4fd 14%,#9ccbf3 30%,#2f88d6 var(--g3,54%),#14538a var(--gm,66%),#131314 var(--gk,92%),#131314 100%)}
+.hero-in{align-self:center;margin:0 auto;padding:clamp(24px,5vh,56px) 22px 0}
+.hero h1{font-size:clamp(1.9rem,8.1vw,6rem);max-width:none;color:#131314;text-wrap:nowrap}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 em{color:#1565b0}
+.hero .lede{color:rgba(19,19,20,.8);font-size:1.05rem}
+.hero .cta .btn-p{background:#131314;border-color:#131314;color:#fff;box-shadow:0 14px 28px -12px rgba(19,19,20,.7),inset 0 1px 0 rgba(255,255,255,.14)}
+.hero .cta .btn-o{background:#fff;border-color:#fff;color:#131314;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 28px -14px rgba(19,19,20,.45)}
+.hcard{position:relative;width:min(1080px,90%);margin:clamp(34px,5vh,56px) auto 0;transform-origin:50% 100%;transform:perspective(1600px) rotateX(var(--rx,24deg)) scale(var(--sc,.94));will-change:transform}
+.hcard-in{position:relative;padding:6px;border-radius:30px;background:#fff;box-shadow:0 40px 90px -24px rgba(47,136,214,.8),0 70px 140px -50px rgba(47,136,214,.6);animation:cfade 1.3s var(--ez) 1.3s backwards}
+@keyframes cfade{from{opacity:0;translate:0 40px}}
+.cimg{position:relative;aspect-ratio:16/9;border-radius:24px;background:#131314 center/cover no-repeat}
+#st{padding-top:64px;order:0}
+@media(max-width:900px){.hcard{width:84%;margin-top:30px}.hcard-in{padding:4px;border-radius:22px}.cimg{border-radius:18px}#st{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){.hcard{transform:none}.hcard-in{animation:none}}
+@media(max-width:900px){.hero-in{order:0}}
 </style>
 </head>
 <body>
@@ -367,13 +388,13 @@ section+section::before,.mq+section::before{content:"";position:absolute;top:0;l
 
 <main>
 <section class="hero" id="inicio">
- <div class="hero-photo" role="img" aria-label="SUV preto limpo e brilhando, atendido pela Lavagem Estética Cristal"><div class="hp" id="heroPhoto"></div></div>
  <div class="hero-in">
   <div class="trust hi" style="--d:.5s"><span class="av"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.200 6.500 20.200l1-6.200L3 9.600l6.200-.9z"/></svg></i></span><span class="av"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 18 12a6 6 0 1 1-12 0z"/></svg></i></span><span class="av"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.200 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg></i></span><span class="tp">Nota 4,6/5 · 75 avaliações no Google</span></div>
-  <h1 class="sp" id="heroH">Seu carro merece um <em>cuidado</em> especial.</h1>
+  <h1 class="sp" id="heroH"><span class="ln">Seu carro merece</span> <span class="ln">um <em>cuidado</em> especial.</span></h1>
   <p class="lede hi" style="--d:1s">Estética automotiva em Porto Alegre, com atenção aos detalhes, qualidade e praticidade, do banho à estética completa.</p>
   <div class="cta hi" style="--d:1.15s"><a class="btn btn-p wal" data-m="geral" target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a><a class="btn btn-o" href="#servicos">Conheça nossos serviços</a></div>
  </div>
+ <div class="hcard" id="hcard"><div class="hcard-in"><div class="cimg" id="heroPhoto" role="img" aria-label="SUV preto limpo e brilhando, atendido pela Lavagem Estética Cristal"></div></div></div>
  <div class="stats" id="st"><div class="stt hi" style="--d:1.3s"><i aria-hidden="true">*</i><b class="cu" data-to="4.6" data-d="1" data-s="/5">4,6/5</b><span>Nota no Google</span></div><div class="stt hi" style="--d:1.42s"><i aria-hidden="true">#</i><b class="cu" data-to="75" data-d="0" data-s="">75</b><span>Avaliações de clientes</span></div><div class="stt hi" style="--d:1.54s"><i aria-hidden="true">+</i><b class="cu" data-to="17" data-d="0" data-s="">17</b><span>Serviços automotivos</span></div><div class="stt hi" style="--d:1.66s"><i aria-hidden="true">%</i><b class="cu" data-to="6" data-d="0" data-s="">6</b><span>Dias de atendimento</span></div></div>
 <canvas id="glass" aria-hidden="true"></canvas></section>
 
@@ -484,13 +505,6 @@ if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:re
  $$(".btn").forEach(b=>{b.addEventListener("pointermove",e=>{const q=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-q.left-q.width/2)*.22+"px");b.style.setProperty("--my",(e.clientY-q.top-q.height/2)*.35+"px")});b.addEventListener("pointerleave",()=>{b.style.setProperty("--mx","0px");b.style.setProperty("--my","0px")})});
 }
 
-/* carro em 3D: reage à rolagem e ao mouse */
-(function(){const el=$("#heroPhoto");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-let px=0,py=0,cx=0,cy=0,cs=0;
-addEventListener("pointermove",e=>{if(e.pointerType=="touch")return;px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
-(function f(){const off=innerWidth>900&&window._wb>0,s=off?0:Math.min(1.2,scrollY/innerHeight);if(off){px=0;py=0}cx+=(px-cx)*.07;cy+=(py-cy)*.07;cs+=(s-cs)*.1;
-if(scrollY<innerHeight*1.4)el.style.transform=`perspective(1100px) translate3d(${-cx*18}px,${cs*el.parentNode.offsetHeight*(innerWidth<=900?-.03:.12)-cy*10}px,0) rotateX(${cs*5-cy*3}deg) rotateY(${cx*5}deg) scale(${innerWidth<=900?1+cs*.03:1.04+cs*.12})`;
-requestAnimationFrame(f)})()})();
 
 /* contadores e arrastar */
 const cu=$$(".cu"),fmt=(el,v)=>(+v).toFixed(+el.dataset.d||0).replace(".",",")+(el.dataset.s||"");
@@ -504,6 +518,12 @@ t.addEventListener("pointermove",e=>{if(!down)return;t.scrollLeft=sl-(e.clientX-
 const up=()=>{if(!down)return;down=0;t.style.cursor="";(function f(){t.scrollLeft-=v;v*=.93;if(Math.abs(v)>.3)raf=requestAnimationFrame(f);else t.style.scrollSnapType=""})()};
 t.addEventListener("pointerup",up);t.addEventListener("pointercancel",up)})();
 
+/* degradê do hero: o preto começa na metade da foto e fecha logo abaixo dela */
+function gstops(){const hr=$("#inicio"),hp=$("#heroPhoto");let oy=0,e=hp;while(e&&e!==hr){oy+=e.offsetTop;e=e.offsetParent}
+ const H=Math.max(1,hr.offsetHeight),m=(oy+hp.offsetHeight/2)/H,b=(oy+hp.offsetHeight)/H,k=Math.min(1,b+.03),mm=Math.min(m,k-.06),bl=Math.max(.32,Math.min(.54,mm-.1));
+ return{bl,mm,k}}
+function applyGrad(){const g=gstops(),s=$("#inicio").style;s.setProperty("--g3",(g.bl*100).toFixed(2)+"%");s.setProperty("--gm",(g.mm*100).toFixed(2)+"%");s.setProperty("--gk",(g.k*100).toFixed(2)+"%")}
+applyGrad();addEventListener("load",applyGrad);new ResizeObserver(applyGrad).observe($("#inicio"));
 /* vidro com gotas: física de gotas escorrendo, refração e desfoque ligados à rolagem */
 (function(){
 const hero=$("#inicio"),c=$("#glass"),hp=$("#heroPhoto");
@@ -511,14 +531,14 @@ if(matchMedia("(prefers-reduced-motion:reduce)").matches){c.remove();return}
 const mk=()=>document.createElement("canvas"),ctx=c.getContext("2d"),sh=mk(),tm=mk(),tmp=mk(),tmx=tm.getContext("2d"),tc=tmp.getContext("2d");
 const img=new Image();let W=0,H=0,dpr=1,u=1,ready=0,drops=[],cur=0,bl=-1,bg="",lt=0,lsy=scrollY,clr=0;
 const R=(a,b)=>a+Math.random()*(b-a),sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-function build(){const x=sh.getContext("2d");x.fillStyle="#131314";x.fillRect(0,0,W,H);
- const hr=hero.getBoundingClientRect(),r=hp.getBoundingClientRect(),s=getComputedStyle(hp),k=dpr;
- const rx=(r.left-hr.left)*k,ry=(r.top-hr.top)*k,rw=r.width*k,rh=r.height*k,ir=img.width/img.height,rr=rw/rh,con=s.backgroundSize.indexOf("contain")>-1;
- let w,h;if(con==(rr>ir)){h=rh;w=h*ir}else{w=rw;h=w/ir}
- const ps=s.backgroundPosition.split(" ").map(v=>parseFloat(v)/100);
- x.drawImage(img,rx+(rw-w)*ps[0],ry+(rh-h)*ps[1],w,h);x.fillStyle="rgba(19,19,20,.22)";x.fillRect(rx,ry,rw,rh);
- let g;if(innerWidth>900){g=x.createLinearGradient(0,0,0,H);[[0,.93],[.34,.82],[.62,.3],[.86,.58]].forEach(a=>g.addColorStop(a[0],`rgba(19,19,20,${a[1]})`));g.addColorStop(1,"#131314");x.fillStyle=g;x.fillRect(0,0,W,H)}
- else{g=x.createLinearGradient(0,ry,0,ry+rh);g.addColorStop(0,"#131314");g.addColorStop(.18,"rgba(19,19,20,0)");g.addColorStop(.92,"rgba(19,19,20,0)");g.addColorStop(1,"#131314");x.fillStyle=g;x.fillRect(0,ry,W,rh)}}
+function build(){const x=sh.getContext("2d"),k=dpr;
+ const g=x.createLinearGradient(0,0,0,H);(G=>[[0,"#fff"],[.14,"#eaf4fd"],[.3,"#9ccbf3"],[G.bl,"#2f88d6"],[G.mm,"#14538a"],[G.k,"#131314"],[1,"#131314"]])(gstops()).forEach(a=>g.addColorStop(a[0],a[1]));x.fillStyle=g;x.fillRect(0,0,W,H);
+ let ox=0,oy=0,e=hp;while(e&&e!==hero){ox+=e.offsetLeft;oy+=e.offsetTop;e=e.offsetParent}
+ const rx=ox*k,ry=oy*k,rw=hp.offsetWidth*k,rh=hp.offsetHeight*k,ir=img.width/img.height,rr=rw/rh;
+ let w,h;if(rr>ir){w=rw;h=w/ir}else{h=rh;w=h*ir}
+ const rd=(a,b,c,d,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,c,d,r):x.rect(a,b,c,d)};
+ x.fillStyle="#fff";rd(rx-6*k,ry-6*k,rw+12*k,rh+12*k,30*k);x.fill();
+ x.save();rd(rx,ry,rw,rh,24*k);x.clip();x.drawImage(img,rx+(rw-w)/2,ry+(rh-h)/2,w,h);x.restore()}
 function size(){dpr=Math.min(devicePixelRatio||1,1.25);const w=hero.clientWidth,h=hero.clientHeight;
  W=c.width=sh.width=tm.width=tmp.width=Math.round(w*dpr);H=c.height=sh.height=tm.height=tmp.height=Math.round(h*dpr);
  u=dpr*Math.min(1,Math.max(.7,w/1100));drops=[];if(ready)build()}
@@ -561,7 +581,7 @@ function step(p,pf,fade,dp,dt,sd,vy){
  for(const d of drops)if(!d.run)draw(d);for(const d of drops)if(d.run)draw(d);ctx.globalAlpha=1}
 function frame(now){
  const dt=Math.min(2,Math.max(.5,(now-lt)/16.667||1));lt=now;
- const hh=hero.offsetHeight,s0=hh*(innerWidth<=900?.35:.06),s1=hh*.95,t=Math.min(1,Math.max(0,(scrollY-s0)/(s1-s0))),dp=t-cur;cur+=dp*.16;if(Math.abs(t-cur)<.001)cur=t;
+ const hh=hero.offsetHeight,sti=$("#st"),s0=Math.max(0,hero.offsetTop+sti.offsetTop-innerHeight*.55),s1=Math.max(hh*.95,s0+hh*.2),t=Math.min(1,Math.max(0,(scrollY-s0)/(s1-s0))),dp=t-cur;cur+=dp*.16;if(Math.abs(t-cur)<.001)cur=t;
  const p=cur,pf=sm(0,.4,p)*(1-sm(.9,1,p)),fade=1-sm(.9,1,p),b=Math.round(Math.pow(p,1.7)*16);window._wb=b;const sd=(scrollY-lsy)*dpr;lsy=scrollY;
  if(b!==bl){bl=b;const f=b?`blur(${b}px)`:"none";c.style.backdropFilter=f;c.style.webkitBackdropFilter=f}
  const nb=`rgba(19,19,20,${(Math.pow(p,1.25)*.97).toFixed(3)})`;if(nb!==bg){bg=nb;c.style.background=nb}
@@ -582,6 +602,12 @@ addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)
  if(!raf){tg=cu=scrollY;lt=performance.now()}
  tg=Math.max(0,Math.min(max(),tg+e.deltaY*(e.deltaMode==1?34:e.deltaMode==2?innerHeight:.9)));if(!raf)raf=requestAnimationFrame(loop)},{passive:false});
 addEventListener("scroll",()=>{if(!raf){tg=cu=scrollY}},{passive:true})})();
+
+/* cartão da foto: inclinado no topo, endireita ao rolar e volta a inclinar ao subir */
+(function(){const el=$("#hcard");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+let cur=0;(function f(){const m=innerWidth<=900,s=Math.min(1,Math.max(0,scrollY/(innerHeight*.6))),e=1-Math.pow(1-s,3);cur+=(e-cur)*.12;if(Math.abs(e-cur)<.0005)cur=e;
+const a=m?15:24;el.style.setProperty("--rx",(a*(1-cur)).toFixed(2)+"deg");el.style.setProperty("--sc",((m?.95:.94)+(m?.05:.06)*cur).toFixed(4));
+requestAnimationFrame(f)})()})();
 </script>
 </body>
 </html>
